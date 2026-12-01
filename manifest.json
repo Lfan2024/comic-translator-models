@@ -1,0 +1,51 @@
+{
+  "model": "MarianMT OPUS ja-zh (suirenka/opus-mt-ja-zh)",
+  "quantization": "int8 dynamic (default op set)",
+  "app": "com.manga.translator",
+  "assetAltNames": {
+    "encoder_mt.onnx": "mt-encoder.bin",
+    "decoder_mt.onnx": "mt-decoder.bin",
+    "mt-vocab.json": "mt-vocab.bin"
+  },
+  "encoder": {
+    "inputs": [
+      "input_ids[B,S]",
+      "attention_mask[B,S]"
+    ],
+    "outputs": [
+      "last_hidden_state[B,S,512]"
+    ]
+  },
+  "decoder": {
+    "inputs": [
+      "input_ids[B,T]",
+      "encoder_hidden_states[B,S,512]",
+      "encoder_attention_mask[B,S]"
+    ],
+    "outputs": [
+      "logits[B,T,65001]"
+    ]
+  },
+  "specialTokens": {
+    "eos": 0,
+    "unk": 1,
+    "pad": 65000
+  },
+  "assets": [
+    {
+      "file": "encoder_mt.onnx",
+      "size": 52766429,
+      "sha256": "945737ca8f9af0ff83ec232f3ea37b7a0945fdc6f252867c0c4f26748239360e"
+    },
+    {
+      "file": "decoder_mt.onnx",
+      "size": 92586794,
+      "sha256": "6bec67dd6deb0549f2718238e0f66181cad0e48d61de5d7235c5bd7ee645fe57"
+    },
+    {
+      "file": "mt-vocab.json",
+      "size": 1806212,
+      "sha256": "c85719669d5888c2ff300bf97c33168bc2e9e1821bbf1fa52f912eea07e69e58"
+    }
+  ]
+}
